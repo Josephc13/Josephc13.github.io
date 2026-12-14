@@ -1,0 +1,127 @@
+/* This file contains admin controlled CSS for the user_site when in editing mode */
+
+/* ##################### begin DESIGN EDITOR */
+
+.body-container {
+  // overflow: scroll;  /* commented out for firefox. */
+  height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.body-container_over {
+  z-index: 11;
+}
+
+.design-editor {
+  display: none;
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-style: groove;
+  padding: 10px 15px 10px 15px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 96;
+  height: 90%;
+  margin-right: 20px;
+  color: #000;
+  text-shadow: none;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 200;
+  margin-top: 40px;
+}
+
+.design-editor input,
+.design-editor select {
+  width: 100px;
+  display: inline;
+  height: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.submit-styles {
+  text-align: right;
+}
+
+.show-editor {
+  // display: inline-block;
+}
+
+.editor-section {
+  text-align: right;
+  height: 35px;
+}
+
+div.editor-section label {
+  float: left;
+  margin-top: 5px;
+  margin-right: 5px;
+  font-size: .7em !important;
+}
+
+.editor-section-heading-label {
+  text-transform: uppercase;
+  font-size: .7em !important;
+  margin: 10px 0 10px -7px;
+}
+
+.ui-widget input {
+  font-size: .7em !important;
+  padding: 5px !important;
+}
+
+.ui-accordion-content span {
+  font-size: .7em !important;
+}
+
+.ui-accordion .ui-accordion-content {
+  padding: 1em !important;
+}
+
+
+/* ##################### end DESIGN EDITOR */
+
+.deco-footer-ad {
+  margin-top: 10px;
+}
+
+#view_site_controls ul {
+  float: right;
+}
+
+#view_site_controls ul li {
+  padding-right: 2px;
+}
+
+#view_site_controls ul li .button {
+  font-family: 'robotolight', sans-serif;
+  font-weight: 100;
+  text-shadow: none;
+  font-size: 1em;
+}
+
+#view_site_controls ul li .button.announcement {
+  background-color: #ff6000;
+}
+
+#view_site_controls ul li .button.announcement.multiple-lines {
+  line-height: 16px;
+  padding-top: 10px;
+  padding-bottom: 9px;
+}
+
+#view_site_controls .button {
+  background-color: #208ddb;
+  border-color: #208ddb;
+  padding: 20px;
+}
+
+#view_site_controls .hidden {
+  opacity: 0;
+}
+
+#toggle_bar.minimized {
+  background: #ccc;
+}

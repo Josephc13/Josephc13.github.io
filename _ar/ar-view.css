@@ -1,0 +1,153 @@
+/* "View on your wall". Selectors are doubled up (.arv-modal .arv-x) so the
+   site's own Foundation button styles (button:hover/focus, margins, shadows)
+   don't override them. */
+
+button.arv-open {
+  display: block; width: 100%; margin: 12px 0 4px; padding: 12px 16px;
+  font: 600 14px/1.2 Raleway, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+  color: #fff; background: #222; border: 0; border-radius: 3px; box-shadow: none; cursor: pointer;
+}
+button.arv-open:hover, button.arv-open:focus { background: #000; color: #fff; }
+button.arv-open:focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; }
+.arv-open span { margin-right: 6px; }
+
+html.arv-lock, html.arv-lock body { overflow: hidden; }
+.arv-modal {
+  position: fixed; inset: 0; z-index: 2147483647; display: none;
+  align-items: center; justify-content: center; padding: 16px;
+  background: rgba(0,0,0,.6);
+}
+.arv-modal.open { display: flex; }
+.arv-modal .arv-panel {
+  position: relative; display: flex; flex-direction: column; gap: 10px;
+  width: min(1100px, 100%); max-height: 100%; overflow: auto; padding: 14px;
+  background: #fff; border-radius: 6px; box-shadow: 0 10px 40px rgba(0,0,0,.35);
+  font: 14px/1.4 Raleway, system-ui, sans-serif; color: #222;
+}
+
+/* reset the host page's button styling inside the dialog */
+.arv-modal button {
+  margin: 0; box-shadow: none; border-style: none; text-shadow: none;
+  -webkit-appearance: none; appearance: none;
+}
+.arv-modal button:focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; }
+
+.arv-modal .arv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.arv-modal .arv-title { font-size: 17px; }
+.arv-modal .arv-sub { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: .06em; }
+.arv-modal .arv-close,
+.arv-modal .arv-close:hover,
+.arv-modal .arv-close:focus {
+  flex: none; width: 36px; height: 36px; padding: 0; font-size: 26px; line-height: 1;
+  background: transparent; color: #333; cursor: pointer;
+}
+.arv-modal .arv-close:hover { color: #000; }
+
+.arv-modal .arv-canvas { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 70vh; border-radius: 3px; background: #eee; }
+.arv-modal .arv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.arv-modal .arv-controls label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; color: #222; }
+.arv-modal .arv-size { height: 36px; margin: 0; padding: 0 8px; min-width: 200px; font-size: 14px; }
+.arv-modal .arv-walls { display: flex; gap: 6px; }
+.arv-modal .arv-swatch,
+.arv-modal .arv-swatch:hover,
+.arv-modal .arv-swatch:focus {
+  width: 26px; height: 26px; padding: 0; border-radius: 50%;
+  border: 1px solid #bbb; border-style: solid; cursor: pointer;
+}
+.arv-modal .arv-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #222; }
+
+.arv-modal .arv-ar,
+.arv-modal .arv-ar:hover,
+.arv-modal .arv-ar:focus {
+  margin-left: auto; padding: 10px 14px; font: 600 13px Raleway, system-ui, sans-serif;
+  text-transform: uppercase; letter-spacing: .05em;
+  color: #fff; background: #1a1a1a; border-radius: 3px; cursor: pointer;
+}
+.arv-modal .arv-ar:hover { background: #000; }
+.arv-modal .arv-ar[disabled] { opacity: .6; cursor: progress; }
+.arv-modal .arv-ar[hidden] { display: none; }
+.arv-modal .arv-note { margin: 0; font-size: 13px; color: #555; }
+.arv-modal .arv-note:empty { display: none; }
+
+/* The AR viewer stays off-screen but fully rendered (not opacity 0), because in
+   Android AR its own overlay (exit button, hints) is drawn from this element. */
+.arv-mv { position: fixed; left: -10000px; top: 0; width: 320px; height: 320px; }
+.arv-mv.arv-mv-live { left: 0; width: 100vw; height: 100vh; }
+
+@media (max-width: 640px) {
+  .arv-modal { padding: 0; }
+  .arv-modal .arv-panel { height: 100%; border-radius: 0; padding: 12px; }
+  .arv-modal .arv-canvas { aspect-ratio: auto; flex: 1; min-height: 0; max-height: none; }
+  .arv-modal .arv-size { min-width: 0; flex: 1; }
+  .arv-modal .arv-controls label { flex: 1 1 100%; }
+  .arv-modal .arv-ar { margin-left: 0; flex: 1 1 100%; padding: 14px; }
+}
+
+/* phones held sideways: short screen, so shrink the room view */
+@media (max-height: 500px) {
+  .arv-modal { padding: 0; }
+  .arv-modal .arv-panel { height: 100%; border-radius: 0; padding: 8px 12px; gap: 6px; }
+  .arv-modal .arv-sub { display: none; }
+  .arv-modal .arv-canvas { aspect-ratio: auto; flex: 1; min-height: 140px; max-height: none; }
+}
+
+/* live camera mode */
+.arv-modal .arv-cam,
+.arv-modal .arv-cam:hover,
+.arv-modal .arv-cam:focus,
+.arv-modal .arv-flip,
+.arv-modal .arv-flip:hover,
+.arv-modal .arv-flip:focus,
+.arv-modal .arv-snap,
+.arv-modal .arv-snap:hover,
+.arv-modal .arv-snap:focus {
+  padding: 9px 14px; font: 600 13px Raleway, system-ui, sans-serif;
+  text-transform: uppercase; letter-spacing: .05em;
+  color: #222; background: #fff; border: 1px solid #222; border-style: solid; border-radius: 3px; cursor: pointer;
+}
+.arv-modal .arv-cam[aria-pressed="true"] { background: #222; color: #fff; }
+.arv-modal .arv-cam[disabled] { opacity: .6; cursor: progress; }
+.arv-modal .arv-cam[hidden], .arv-modal .arv-flip[hidden], .arv-modal .arv-walls[hidden], .arv-modal .arv-camctl[hidden] { display: none; }
+.arv-modal .arv-camctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.arv-modal .arv-camctl label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; color: #222; }
+.arv-modal .arv-dist { width: 160px; margin: 0; }
+.arv-modal .arv-dist-out { min-width: 3.5em; font-variant-numeric: tabular-nums; }
+.arv-modal .arv-canvas.arv-live { cursor: grab; touch-action: none; background: #111; }
+.arv-modal .arv-canvas.arv-live:active { cursor: grabbing; }
+
+@media (max-width: 640px) {
+  .arv-modal .arv-cam { flex: 1 1 100%; padding: 12px; }
+  .arv-modal .arv-camctl label { flex: 1 1 100%; }
+  .arv-modal .arv-dist { flex: 1; width: auto; }
+  .arv-modal .arv-flip, .arv-modal .arv-snap { flex: 1; }
+}
+.arv-modal .arv-ver { margin: 0; font-size: 11px; color: #999; text-align: right; }
+
+/* distance slider (always visible) */
+.arv-modal .arv-distlbl { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; color: #222; }
+
+/* camera permission box */
+.arv-modal .arv-consent[hidden] { display: none; }
+.arv-modal .arv-consent {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+  padding: 12px 14px; background: #f4f1ea; border: 1px solid #e0d9cb; border-radius: 4px;
+}
+.arv-modal .arv-consent p { flex: 1 1 320px; margin: 0; font-size: 14px; color: #222; }
+.arv-modal .arv-allow,
+.arv-modal .arv-allow:hover,
+.arv-modal .arv-allow:focus {
+  padding: 10px 16px; font: 600 13px Raleway, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em;
+  color: #fff; background: #1a1a1a; border-radius: 3px; cursor: pointer;
+}
+.arv-modal .arv-deny,
+.arv-modal .arv-deny:hover,
+.arv-modal .arv-deny:focus {
+  padding: 10px 12px; font: 600 13px Raleway, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em;
+  color: #333; background: transparent; cursor: pointer;
+}
+.arv-modal .arv-cam:not([aria-pressed="true"]) { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+
+@media (max-width: 640px) {
+  .arv-modal .arv-distlbl { flex: 1 1 100%; }
+  .arv-modal .arv-consent .arv-allow { flex: 1; }
+}

@@ -1,0 +1,319 @@
+/* line 5, app/assets/stylesheets/user_site/blocks/new-lead-capture-tool/new-lead-capture-tool_sleek-v3.scss */
+.theme-version-three .new-lct.form-modal.form-modal-notification.form-modal-notification-one-input .form-container-with-content .user-form-field:first-child {
+  width: calc(100% - 130px);
+}
+
+/* line 9, app/assets/stylesheets/user_site/blocks/new-lead-capture-tool/new-lead-capture-tool_sleek-v3.scss */
+.theme-version-three .new-lct.form-modal.form-modal-notification.form-modal-notification-one-input .form-container-with-content .user-form-field:last-child {
+  width: 130px;
+  max-width: 130px;
+}
+
+/* line 13, app/assets/stylesheets/user_site/blocks/new-lead-capture-tool/new-lead-capture-tool_sleek-v3.scss */
+.theme-version-three .new-lct.form-modal.form-modal-notification.form-modal-notification-one-input .form-container-with-content .user-form-field:last-child .submit-form-btn {
+  width: 130px;
+  max-width: 130px;
+}
+
+/* line 22, app/assets/stylesheets/user_site/blocks/new-lead-capture-tool/new-lead-capture-tool_sleek-v3.scss */
+#user_website.theme-version-three .new-lct.form-modal.form-modal-notification input.btn_theme[type="submit"] {
+  height: 38px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+/*
+
+*/
+/*
+
+*/
+/* line 11, app/assets/stylesheets/user_site/sleek_v3.scss */
+:root {
+  --line-height-1: 1.4;
+  --user-site-background-default: #fff;
+  --user-site-primary-main: #333;
+  --user-site-primary-dark: #000;
+  --user-site-secondary-main: #e6e6e6;
+  --user-site-font-size-main: 16px;
+  --user-site-font-family-main: "Raleway", sans-serif;
+  --user-site-font-family-secondary: "Raleway", sans-serif;
+  --user-site-button-height: 38px;
+  --user-site-button-width: "auto";
+  --user-site-line-height: 1.4;
+  --user-site-border-radius: 0;
+  --user-site-border-color: var(--user-site-primary-main);
+  --user-site-border-width: 2px;
+  --user-site-border-style: solid;
+}
+
+/* line 31, app/assets/stylesheets/user_site/sleek_v3.scss */
+body {
+  color: #000;
+  font-family: "Raleway", sans-serif;
+  background: #fff;
+}
+
+/* line 34, app/assets/stylesheets/user_site/themes/mixins.scss */
+.wrap {
+  max-width: 1260px;
+  padding-right: 20px;
+  padding-left: 20px;
+}
+
+@media (min-width: 768px) {
+  /* line 34, app/assets/stylesheets/user_site/themes/mixins.scss */
+  .wrap {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+/* line 41, app/assets/stylesheets/user_site/sleek_v3.scss */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Raleway", sans-serif;
+}
+
+/* line 50, app/assets/stylesheets/user_site/sleek_v3.scss */
+p,
+.content-area ul li,
+.content-area ol li,
+.content-area {
+  letter-spacing: 1px;
+}
+
+/* line 57, app/assets/stylesheets/user_site/sleek_v3.scss */
+.btn,
+.btn_theme,
+.btn_theme.submit-form-btn,
+.cart .btn_theme,
+#user_website input.btn_theme[type="submit"],
+.content-area .global-form-details a.submit-form-btn.btn_theme,
+.content-area .global-form-details button.submit-form-btn.btn_theme,
+button#local_cart_btn.btn_theme,
+#content_area #local_cart_btn.add-to-cart,
+#address_select_duplicate_continue.btn_theme,
+.content-area a.submit-form-btn.btn_theme,
+.btn[disabled],
+.btn_theme[disabled] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  margin: 0;
+  padding: 0 20px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background-color: #000;
+  border: 2px solid #000;
+  box-shadow: none;
+  transition: all 0.2s;
+}
+
+/* line 86, app/assets/stylesheets/user_site/sleek_v3.scss */
+.btn:hover, .btn:focus, .btn:active, .btn.jqhover,
+.btn_theme:hover,
+.btn_theme:focus,
+.btn_theme:active,
+.btn_theme.jqhover,
+.btn_theme.submit-form-btn:hover,
+.btn_theme.submit-form-btn:focus,
+.btn_theme.submit-form-btn:active,
+.btn_theme.submit-form-btn.jqhover,
+.cart .btn_theme:hover,
+.cart .btn_theme:focus,
+.cart .btn_theme:active,
+.cart .btn_theme.jqhover,
+#user_website input.btn_theme[type="submit"]:hover,
+#user_website input.btn_theme[type="submit"]:focus,
+#user_website input.btn_theme[type="submit"]:active,
+#user_website input.btn_theme.jqhover[type="submit"],
+.content-area .global-form-details a.submit-form-btn.btn_theme:hover,
+.content-area .global-form-details a.submit-form-btn.btn_theme:focus,
+.content-area .global-form-details a.submit-form-btn.btn_theme:active,
+.content-area .global-form-details a.submit-form-btn.btn_theme.jqhover,
+.content-area .global-form-details button.submit-form-btn.btn_theme:hover,
+.content-area .global-form-details button.submit-form-btn.btn_theme:focus,
+.content-area .global-form-details button.submit-form-btn.btn_theme:active,
+.content-area .global-form-details button.submit-form-btn.btn_theme.jqhover,
+button#local_cart_btn.btn_theme:hover,
+button#local_cart_btn.btn_theme:focus,
+button#local_cart_btn.btn_theme:active,
+button#local_cart_btn.btn_theme.jqhover,
+#content_area #local_cart_btn.add-to-cart:hover,
+#content_area #local_cart_btn.add-to-cart:focus,
+#content_area #local_cart_btn.add-to-cart:active,
+#content_area #local_cart_btn.add-to-cart.jqhover,
+#address_select_duplicate_continue.btn_theme:hover,
+#address_select_duplicate_continue.btn_theme:focus,
+#address_select_duplicate_continue.btn_theme:active,
+#address_select_duplicate_continue.btn_theme.jqhover,
+.content-area a.submit-form-btn.btn_theme:hover,
+.content-area a.submit-form-btn.btn_theme:focus,
+.content-area a.submit-form-btn.btn_theme:active,
+.content-area a.submit-form-btn.btn_theme.jqhover,
+.btn[disabled]:hover,
+.btn[disabled]:focus,
+.btn[disabled]:active,
+.btn.jqhover[disabled],
+.btn_theme[disabled]:hover,
+.btn_theme[disabled]:focus,
+.btn_theme[disabled]:active,
+.btn_theme.jqhover[disabled] {
+  top: 0;
+  color: #000;
+  background-color: #fff;
+}
+
+/* line 96, app/assets/stylesheets/user_site/sleek_v3.scss */
+.sleek #content_area .post-teaser .continue-reading-bar a.submit-form-btn {
+  color: #fff;
+  text-decoration: none;
+  background-color: #000;
+}
+
+/* line 101, app/assets/stylesheets/user_site/sleek_v3.scss */
+.sleek #content_area .post-teaser .continue-reading-bar a.submit-form-btn:hover, .sleek #content_area .post-teaser .continue-reading-bar a.submit-form-btn:focus, .sleek #content_area .post-teaser .continue-reading-bar a.submit-form-btn:active, .sleek #content_area .post-teaser .continue-reading-bar a.submit-form-btn.jqhover {
+  color: #000;
+  background-color: #fff;
+}
+
+/* line 110, app/assets/stylesheets/user_site/sleek_v3.scss */
+#user_website.theme-version-three .form-page form input.submit-form-btn {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* line 115, app/assets/stylesheets/user_site/sleek_v3.scss */
+.headline {
+  font-family: "Raleway";
+}
+
+/* line 120, app/assets/stylesheets/user_site/sleek_v3.scss */
+#footer.footer-new .columns,
+#footer.footer-new .column,
+#footer.footer-new .row {
+  max-width: none;
+  padding: 0;
+}
+
+/* line 127, app/assets/stylesheets/user_site/sleek_v3.scss */
+#footer.footer-new .row {
+  margin: 0;
+}
+
+/* line 131, app/assets/stylesheets/user_site/sleek_v3.scss */
+#footer.footer-new .footer-markup {
+  background-color: unset;
+}
+
+/* line 137, app/assets/stylesheets/user_site/sleek_v3.scss */
+#footer .footer-area-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding-right: 1rem;
+  padding-left: 1rem;
+}
+
+/* line 144, app/assets/stylesheets/user_site/sleek_v3.scss */
+#footer .row {
+  max-width: none;
+  padding: 0;
+}
+
+/* line 148, app/assets/stylesheets/user_site/sleek_v3.scss */
+#footer .row .column.full {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+/* line 155, app/assets/stylesheets/user_site/sleek_v3.scss */
+.blog-search-container form #site_search,
+.blog-sidebar .subscribe-box #email {
+  height: 40px !important;
+}
+
+@media screen and (min-width: 768px) {
+  /* line 162, app/assets/stylesheets/user_site/sleek_v3.scss */
+  #user_site_product_galleries_show .with-filter .headline, #user_site_photo_galleries_show .with-filter .headline {
+    padding-top: 3px;
+  }
+}
+
+/* line 170, app/assets/stylesheets/user_site/sleek_v3.scss */
+.fancybox__container {
+  --fancybox-color: var(--user-site-primary-main);
+  --fancybox-hover-color: var(--user-site-primary-main);
+  --fancybox-bg: var(--user-site-background-default);
+}
+
+/* line 176, app/assets/stylesheets/user_site/sleek_v3.scss */
+.fancybox__toolbar {
+  --f-progress-color: var(--fancybox-color, rgba(255, 255, 255, 0.94));
+  --f-button-width: var(--user-site-button-height);
+  --f-button-height: var(--user-site-button-height);
+  --f-button-color: var(--user-site-primary-main);
+  --f-button-hover-color: var(--user-site-background-default);
+  --f-button-bg: var(--user-site-background-default);
+  --f-button-hover-bg: var(--user-site-primary-dark);
+  --f-button-active-bg: var(--user-site-background-default);
+  --f-button-border-radius: 0;
+  --f-button-svg-width: 24px;
+  --f-button-svg-height: 24px;
+  --f-button-svg-stroke-width: 1;
+  --f-button-svg-filter: drop-shadow(1px 1px 1px rgba(24, 24, 27, 0.15));
+  --f-button-svg-fill: none;
+  --f-button-svg-disabled-opacity: 0.65;
+  z-index: 20;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  color: currentcolor;
+  color: var(--fancybox-color, currentColor);
+  font-family: var(--user-site-font-family-main);
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+  text-shadow: var(--fancybox-toolbar-text-shadow, 1px 1px 1px rgba(0, 0, 0, 0.5));
+  opacity: 1;
+  opacity: var(--fancybox-opacity, 1);
+  pointer-events: none;
+}
+
+/* line 209, app/assets/stylesheets/user_site/sleek_v3.scss */
+.fancybox__nav {
+  --f-button-width: 50px;
+  --f-button-height: 50px;
+  --f-button-border: 0;
+  --f-button-border-radius: 50%;
+  --f-button-color: var(--user-site-primary-main);
+  --f-button-hover-color: var(--user-site-background-default);
+  --f-button-bg: transparent;
+  --f-button-hover-bg: var(--user-site-primary-dark);
+  --f-button-active-bg: var(--user-site-primary-dark);
+  --f-button-shadow: none;
+  --f-button-transition: all 0.15s ease;
+  --f-button-transform: none;
+  --f-button-svg-width: 26px;
+  --f-button-svg-height: 26px;
+  --f-button-svg-stroke-width: 1;
+  --f-button-svg-fill: none;
+  --f-button-svg-filter: drop-shadow(1px 1px 1px rgba(24, 24, 27, 0.5));
+  --f-button-svg-disabled-opacity: 0.65;
+  --f-button-next-pos: 1rem;
+  --f-button-prev-pos: 1rem;
+  opacity: var(--fancybox-opacity, 1);
+}
+
+/* line 234, app/assets/stylesheets/user_site/sleek_v3.scss */
+.fancybox__infobar {
+  line-height: var(--user-site-button-height);
+  text-shadow: none;
+}

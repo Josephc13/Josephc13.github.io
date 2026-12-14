@@ -1,0 +1,8 @@
+model-viewer 4.0.0 (Google, BSD-3-Clause), from ajax.googleapis.com.
+
+Local patch in prepareUSDZ() (iPhone/iPad "Quick Look" AR only), when ar-placement="wall":
+ 1. Pass vertical plane anchoring to the USDZ exporter, so Quick Look hangs the model on a wall.
+ 2. Rotate the model -90 degrees about X just for the export (and restore it after).
+    Quick Look treats a wall anchor's "up" as the wall's outward normal, so a painting
+    facing +Z otherwise sticks out of the wall sideways (seen as a black line / rotated).
+Search for "patched:" in model-viewer.min.js to find it.

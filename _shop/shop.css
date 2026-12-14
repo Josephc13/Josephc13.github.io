@@ -1,0 +1,20 @@
+/* Live shop additions (shop.js). Matches the copied theme's plain, light look. */
+html.jca-live .jca-buy { margin: 6px 0 18px; font-family: inherit; }
+html.jca-live .jca-price-line { font-size: 20px !important; line-height: 1.3 !important; margin: 8px 0 14px; color: #303030; }
+html.jca-live .jca-was { color: #999; font-size: .85em !important; margin-right: 2px; }
+html.jca-live .jca-on-sale { color: #b3261e; }
+html.jca-live .jca-sale-tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: #b3261e; color: #fff;
+  font-size: 11px !important; letter-spacing: .05em; text-transform: uppercase; vertical-align: middle; }
+html.jca-live .cheapest-price .jca-sale-tag { font-size: 9px !important; padding: 1px 6px; margin-left: 4px; }
+html.jca-live .jca-sold { color: #999; text-transform: uppercase; letter-spacing: .08em; }
+html.jca-live .jca-sold-big { font-size: 20px !important; color: #999; text-transform: uppercase; letter-spacing: .1em; margin: 8px 0; }
+html.jca-live .jca-field { display: block; margin: 0 0 12px; font-size: 12px !important; text-transform: uppercase; letter-spacing: .06em; color: #666; }
+html.jca-live .jca-field span { display: block; margin-bottom: 4px; }
+html.jca-live .jca-field select { width: 100%; max-width: 420px; height: 42px; padding: 0 10px; font-size: 15px !important; text-transform: none;
+  letter-spacing: 0; color: #303030; border: 1px solid #ccc; border-radius: 0; background: #fff; }
+html.jca-live .jca-medium-only { margin: 0 0 12px; font-size: 14px !important; color: #303030; }
+html.jca-live .jca-contact { display: block !important; max-width: 420px; text-align: center; padding: 14px 18px !important; line-height: 1.2 !important; height: auto !important; background: #111; color: #fff !important;
+  text-decoration: none !important; text-transform: uppercase; letter-spacing: .08em; font-size: 13px !important; }
+html.jca-live .jca-contact:hover { opacity: .88; }
+html.jca-live .jca-note { font-size: 13px !important; color: #777; margin: 8px 0 0; }
+html.jca-live .jca-unavailable { font-size: 16px !important; color: #666; margin: 8px 0 12px; }
