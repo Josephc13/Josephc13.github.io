@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>window.fbq=window.fbq||function(){};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Jan Christiansen Art</title>
+<link rel="stylesheet" href="admin.css?v=961b0ed-1797721557">
+</head>
+<body>
+<div id="demo-banner" class="demo-banner" hidden>
+  Demo mode: changes are saved in this browser only, not the real database.
+  <button type="button" id="demo-reset" class="link">Start the demo over</button>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="/">Jan Christiansen Art <span>Admin</span></a>
+  <div class="who" id="who" hidden>
+    <a class="btn ghost small" href="/" target="_blank" rel="noopener" title="Opens the website as customers see it, in a new tab">View the shop ↗</a>
+    <span id="who-email"></span>
+    <button type="button" class="btn ghost small" id="sign-out">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <!-- sign in -->
+  <section id="view-login" class="card narrow" hidden>
+    <h1>Sign in</h1>
+    <form id="login-form" novalidate>
+      <label>Email <input type="email" name="email" autocomplete="username" required></label>
+      <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+      <p class="error" id="login-error" role="alert" hidden></p>
+      <button class="btn" type="submit">Sign in</button>
+      <button class="link" type="button" id="forgot">Forgot your password?</button>
+    </form>
+  </section>
+
+  <!-- set a new password (after an invite or reset email) -->
+  <section id="view-password" class="card narrow" hidden>
+    <h1>Choose a password</h1>
+    <form id="password-form" novalidate>
+      <label>New password <input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Type it again <input type="password" name="again" autocomplete="new-password" minlength="8" required></label>
+      <p class="error" id="password-error" role="alert" hidden></p>
+      <button class="btn" type="submit">Save password</button>
+    </form>
+  </section>
+
+  <!-- signed in but not an admin -->
+  <section id="view-denied" class="card narrow" hidden>
+    <h1>No access</h1>
+    <p>This account isn't set up to manage the shop. Ask whoever set up the shop to add it as an admin.</p>
+  </section>
+
+  <!-- painting list -->
+  <nav class="sections" id="sections" hidden>
+    <button type="button" data-section="paintings" aria-current="page">Paintings</button>
+    <button type="button" data-section="discounts">Discounts</button>
+  </nav>
+
+  <section id="view-list" hidden>
+    <div class="toolbar">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-kind="all" aria-selected="true">All</button>
+        <button type="button" role="tab" data-kind="original">Originals</button>
+        <button type="button" role="tab" data-kind="print">Prints</button>
+      </div>
+      <input type="search" id="search" placeholder="Search paintings" aria-label="Search paintings">
+      <button type="button" class="btn" id="new-painting">+ Add a painting</button>
+    </div>
+    <p class="summary" id="summary"></p>
+    <div id="list" class="list" aria-live="polite"></div>
+  </section>
+
+  <!-- discounts -->
+  <section id="view-discounts" hidden>
+    <div class="toolbar">
+      <p class="intro">Sales lower prices on the website automatically. Codes are typed in by customers at checkout. If two sales cover the same painting, the bigger saving applies.</p>
+      <button type="button" class="btn" id="new-discount">+ Add a discount</button>
+    </div>
+    <div id="discount-list" class="list" aria-live="polite"></div>
+  </section>
+
+  <p id="loading" class="loading">Loading…</p>
+</main>
+
+<!-- discount editor -->
+<dialog id="discount-editor" aria-labelledby="discount-title">
+  <form id="discount-form" method="dialog" novalidate>
+    <header class="dialog-head">
+      <h2 id="discount-title">Add a discount</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">×</button>
+    </header>
+    <div class="dialog-body single">
+      <label>Name <input name="name" required maxlength="80" placeholder="e.g. Holiday sale">
+        <span class="hint">For a sale, customers see this next to the price.</span></label>
+
+      <fieldset>
+        <legend>How it's used</legend>
+        <label class="choice"><input type="radio" name="mode" value="sale" checked>
+          <span><b>Sale</b>: shown on the website automatically, no code needed</span></label>
+        <label class="choice"><input type="radio" name="mode" value="code">
+          <span><b>Code</b>: customers type it in at checkout</span></label>
+        <div id="code-fields">
+          <label>Code
+            <span class="code-row"><input name="code" maxlength="30" autocomplete="off" spellcheck="false" placeholder="e.g. WELCOME10">
+            <button type="button" class="btn ghost small" id="gen-code">Make one up</button></span>
+            <span class="hint">Letters, numbers, dashes. Customers can type it in lower case.</span></label>
+          <label class="choice"><input type="checkbox" name="once_per_customer" checked>
+            <span><b>One use per customer account.</b> Customers must sign in to use it, and each account can use it once.</span></label>
+          <div class="row">
+            <label>Total uses allowed <input name="max_uses" type="number" min="1" step="1" placeholder="No limit"></label>
+            <label>Minimum order ($) <input name="min_order" type="number" min="0" step="0.01" placeholder="None"></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Amount</legend>
+        <div class="row">
+          <label>Type <select name="kind"><option value="percent">% off</option><option value="amount">$ off</option></select></label>
+          <label>Amount <input name="value" type="number" min="0.01" step="0.01" required inputmode="decimal"></label>
+        </div>
+        <div class="row">
+          <label>Applies to
+            <select name="applies_to">
+              <option value="all">Everything</option>
+              <option value="original">Original paintings</option>
+              <option value="print">Prints</option>
+              <option value="painting">One painting or print</option>
+            </select></label>
+          <label id="painting-pick" hidden>Which one <select name="painting_id"></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>When</legend>
+        <div class="row">
+          <label>Starts <input name="starts_at" type="datetime-local"><span class="hint">Empty = straight away</span></label>
+          <label>Ends <input name="ends_at" type="datetime-local"><span class="hint">Empty = until you turn it off</span></label>
+        </div>
+        <label class="choice"><input type="checkbox" name="active" checked><span><b>On.</b> Untick to pause it without deleting.</span></label>
+      </fieldset>
+
+      <p class="hint" id="discount-uses"></p>
+      <p class="error" id="discount-error" role="alert" hidden></p>
+    </div>
+    <footer class="dialog-foot">
+      <button type="button" class="btn danger ghost" id="delete-discount">Delete</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn" id="save-discount">Save</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- painting editor -->
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="editor-form" method="dialog" novalidate>
+    <header class="dialog-head">
+      <h2 id="editor-title">Edit painting</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">×</button>
+    </header>
+
+    <div class="dialog-body">
+      <div class="photo-col">
+        <div class="photo" id="photo-preview"><span>No photo yet</span></div>
+        <label class="btn ghost small file-btn">Upload a photo
+          <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp">
+        </label>
+        <p class="hint" id="photo-status"></p>
+        <a class="customer-link" id="customer-link" target="_blank" rel="noopener" hidden>See this painting's page as customers do ↗</a>
+        <p class="hint" id="customer-link-note" hidden>Not on the website yet: new paintings get a customer page once the shop reads from the database.</p>
+      </div>
+
+      <div class="fields">
+        <div class="row">
+          <label>Type
+            <select name="kind">
+              <option value="original">Original painting</option>
+              <option value="print">Print</option>
+            </select>
+          </label>
+          <label>Status
+            <select name="status">
+              <option value="available">For sale</option>
+              <option value="sold">Sold</option>
+              <option value="hidden">Hidden from the website</option>
+            </select>
+          </label>
+        </div>
+        <label>Title <input name="title" required maxlength="200"></label>
+        <label>Web address
+          <span class="prefix-input"><span id="slug-prefix">…/</span><input name="slug" required maxlength="120" pattern="[a-z0-9]+(-[a-z0-9]+)*"></span>
+          <span class="hint">Lowercase letters, numbers and dashes. Changing it breaks old links to this painting.</span>
+        </label>
+        <label>Description <textarea name="description" rows="4" maxlength="5000"></textarea></label>
+
+        <fieldset id="original-fields">
+          <legend>Original painting</legend>
+          <div class="row three">
+            <label>Width (in) <input name="width_in" type="number" min="0.1" step="0.01" inputmode="decimal"></label>
+            <label>Height (in) <input name="height_in" type="number" min="0.1" step="0.01" inputmode="decimal"></label>
+            <label>Price ($) <input name="price" type="number" min="0" step="0.01" inputmode="decimal"></label>
+          </div>
+        </fieldset>
+
+        <fieldset id="print-fields">
+          <legend>Print sizes and prices</legend>
+          <p class="hint">Each row is one choice a buyer can pick. Untick "For sale" to hide a size without deleting it.</p>
+          <table class="variants">
+            <thead><tr><th>Medium</th><th>Width (in)</th><th>Height (in)</th><th>Price ($)</th><th>For sale</th><th><span class="sr">Remove</span></th></tr></thead>
+            <tbody id="variants-body"></tbody>
+          </table>
+          <p class="empty-variants" id="no-variants">No sizes yet. Buyers can't order this print until it has at least one.</p>
+          <div class="variant-actions">
+            <button type="button" class="btn ghost small" id="add-variant">+ Add a size</button>
+            <label class="copy-from">Copy sizes from
+              <select id="copy-from"><option value="">choose a print…</option></select>
+            </label>
+          </div>
+          <datalist id="mediums">
+            <option value="Canvas Gallery Wrap"><option value="Canvas Print"><option value="Fine Art Paper">
+            <option value="High Gloss MetalPrint"><option value='1/8" Acrylic'><option value='1/16" Acrylic'>
+            <option value="Framed Print">
+          </datalist>
+        </fieldset>
+
+        <p class="error" id="editor-error" role="alert" hidden></p>
+      </div>
+    </div>
+
+    <footer class="dialog-foot">
+      <button type="button" class="btn danger ghost" id="delete-painting">Delete</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn" id="save-painting">Save</button>
+    </footer>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="vendor/supabase.js"></script>
+<script src="/_shop/config.js?v=961b0ed-1797721557"></script>
+<script src="store.js?v=961b0ed-1797721557"></script>
+<script src="admin.js?v=961b0ed-1797721557"></script>
+<div style="position:fixed;left:0;bottom:0;z-index:2147483646;background:#c62828;color:#fff;font:600 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:6px 10px;border-top-right-radius:4px;pointer-events:none">TEST SITE &middot; not the real shop</div>
+</body>
+</html>
